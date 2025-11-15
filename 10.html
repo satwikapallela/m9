@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pizza Layout (flex + grid)</title>
+<style>
+  :root{
+    --accent:#e74b4b;   
+    --muted:#f4f7f8;
+    --card-pad:22px;
+    --radius:8px;
+    --max-width:1200px;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:0;
+    background:#f0f2f4;
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    max-width:var(--max-width);
+    margin:28px auto;
+    display:flex;
+    gap:28px;
+    padding:20px;
+  }
+  
+  .content{
+    flex:1 1 0;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+
+  header.site-header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    flex-direction:column;
+  }
+  .brand h1{margin:0;font-size:20px;color:#1a1a1a;}
+  .nav{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    font-size:13px;
+    color:#6b6f75;
+  }
+  .nav a{ text-decoration:none; color:inherit; padding:6px 8px; border-radius:6px;}
+  .nav a:hover{background:#fff;border:1px solid #e6e9eb;}
+
+
+  .section{
+    background:white;
+    border-radius:10px;
+    padding:18px;
+    box-shadow:0 4px 14px rgba(20,20,20,0.03);
+  }
+
+  .section h2{
+    margin:0 0 14px 0;
+    font-size:18px;
+    color:#2b2b2b;
+  }
+
+  
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+  }
+
+  .card{
+    background:var(--accent);
+    color:white;
+    padding:var(--card-pad);
+    border-radius:8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:200px;
+    position:relative;
+    overflow:visible;
+  }
+
+  
+  .card .badge{
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 12px rgba(0,0,0,0.08);
+    margin-top:-36px; 
+    margin-bottom:12px;
+  }
+  .card .badge img{width:62px;height:62px;border-radius:50%; object-fit:cover;}
+
+  .card h3{
+    margin:8px 0 8px;
+    font-size:15px;
+    letter-spacing:0.5px;
+    color:#fff;
+  }
+  .card p{
+    font-size:13px;
+    color: rgba(255,255,255,0.9);
+    text-align:center;
+    line-height:1.35;
+    margin:0 0 12px;
+  }
+
+  .card .btn{
+    background:white;
+    color:var(--accent);
+    border-radius:6px;
+    padding:6px 10px;
+    font-weight:600;
+    font-size:13px;
+    text-decoration:none;
+    display:inline-block;
+  }
+
+
+  .explore{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:12px;
+    align-items:start;
+  }
+  .explore .mini{
+    background:white;
+    padding:12px;
+    border-radius:8px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    box-shadow:0 6px 12px rgba(15,15,15,0.03);
+  }
+  .mini .mini-ico{
+    width:42px; height:42px; border-radius:8px; background:#f2f6f8; display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+  .mini .mini-text{font-size:13px; color:#333;}
+  .footer-cta{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin-top:14px;
+  }
+
+  
+  aside.panel{
+    width:320px;
+    min-width:240px;
+    background:white;
+    border-radius:10px;
+    padding:18px;
+    box-shadow:0 6px 22px rgba(20,20,20,0.06);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    align-items:stretch;
+    height:fit-content;
+  }
+  .panel h4{margin:0;font-size:15px}
+  .panel textarea{
+    resize:vertical;
+    min-height:360px;
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #e6e9eb;
+    font-family:inherit;
+    font-size:14px;
+  }
+  .panel .mark-btn{
+    align-self:flex-end;
+    background:var(--accent);
+    color:white;
+    padding:8px 12px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+  }
+
+
+  @media (max-width: 980px){
+    .page{padding:12px; gap:12px;}
+    .cards, .explore{grid-template-columns: repeat(2, 1fr);}
+    aside.panel{width:280px}
+  }
+  @media (max-width: 720px){
+    .page{flex-direction:column;}
+    aside.panel{width:100%;}
+    .cards, .explore{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  
+  <div class="content">
+
+    <header class="site-header">
+      <div class="brand">
+        <h1>masai<span style="color:#6b6f75;font-weight:400">.</span></h1>
+        <div style="font-size:12px;color:#8a8f94">Domino's Pizza — Demo</div>
+      </div>
+      <nav class="nav" aria-label="main navigation">
+        <a href="#">HOME</a>
+        <a href="#">OUR MENU</a>
+        <a href="#">LOCATIONS</a>
+        <a href="#">CONTACT</a>
+      </nav>
+    </header>
+
+
+    <section class="section">
+      <h2>Order</h2>
+
+      <div class="cards">
+    
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80" alt="pizza"></div>
+          <h3>ALFORZA</h3>
+          <p>Delicious cheese & toppings. 9-inch medium pizza with classic herbs.</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80/2b2b2b/ffffff" alt="pizza"></div>
+          <h3>OUR MENU</h3>
+          <p>Try our signature specialities — crunchy base, flavorful sauce.</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80/111111/ffffff" alt="pizza"></div>
+          <h3>DELUXE</h3>
+          <p>Loaded with veggies & cheese — a fan favourite for all ages.</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80/333333/fff" alt="pizza"></div>
+          <h3>OUR MENU</h3>
+          <p>Classic combos and family packs available. Order for groups!</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80/666666/fff" alt="pizza"></div>
+          <h3>VEG PIZZA</h3>
+          <p>Fresh vegetables, crisp crust, balanced sauce — simple & tasty.</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+
+        <article class="card">
+          <div class="badge"><img src="https://via.placeholder.com/80/444444/fff" alt="pizza"></div>
+          <h3>OUR MENU</h3>
+          <p>Premium selection: meats, cheeses, and signature spices.</p>
+          <a class="btn" href="#">VIEW ALL</a>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <h2>Explore</h2>
+
+      <div class="explore">
+        <div class="mini"><div class="mini-ico">🍕</div><div class="mini-text">Our Menu — Pepperoni & more</div></div>
+        <div class="mini"><div class="mini-ico">📱</div><div class="mini-text">Mobile App - exclusive offers</div></div>
+        <div class="mini"><div class="mini-ico">📍</div><div class="mini-text">Find a store near you</div></div>
+      </div>
+
+      <div class="footer-cta">
+        <div style="flex:1">
+          <p style="margin:0;font-weight:600">Unlock Exclusive Offers</p>
+          <p style="margin:6px 0 0;font-size:13px;color:#6b6f75">Download the app for lightning-fast ordering.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button style="padding:8px 12px;border-radius:6px;border:1px solid #e6e9eb;background:white">Google Play</button>
+          <button style="padding:8px 12px;border-radius:6px;border:1px solid #e6e9eb;background:white">App Store</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="panel" aria-label="answer panel">
+    <h4>Enter your answer here</h4>
+    <textarea placeholder="Type your answer..."></textarea>
+    <button class="mark-btn">Mark as completed</button>
+  </aside>
+</div>
+
+</body>
+</html>
